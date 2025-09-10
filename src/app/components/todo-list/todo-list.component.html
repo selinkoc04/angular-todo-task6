@@ -1,0 +1,22 @@
+<div class="toolbar">
+  <button (click)="setFilter('all')" [class.active]="filter==='all'">Tümü</button>
+  <button (click)="setFilter('active')" [class.active]="filter==='active'">Aktif</button>
+  <button (click)="setFilter('completed')" [class.active]="filter==='completed'">Tamamlanan</button>
+  <span class="spacer"></span>
+  <button (click)="clearCompleted()">Tamamlananları Temizle</button>
+</div>
+
+<p class="muted" *ngIf="todos.length">
+  {{ activeCount }} aktif görev
+</p>
+
+<ul class="list" *ngIf="filtered.length; else empty">
+  <app-todo-item
+    *ngFor="let t of filtered; trackBy: trackById"
+    [todo]="t">
+  </app-todo-item>
+</ul>
+
+<ng-template #empty>
+  <p class="empty">Henüz görev yok. Üstten ekleyebilirsin ✨</p>
+</ng-template>

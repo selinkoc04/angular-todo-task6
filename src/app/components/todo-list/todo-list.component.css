@@ -1,0 +1,5 @@
+.toolbar { display:flex; gap:8px; margin-bottom:8px; align-items:center; }
+.toolbar .spacer { flex:1; }
+.toolbar button.active { border-bottom:2px solid #2f855a; }
+.list { list-style:none; padding:0; margin:0; }
+.empty { color:#777; font-style:italic; margin-top:8px; }

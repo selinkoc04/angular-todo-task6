@@ -1,0 +1,12 @@
+<form (submit)="add(); $event.preventDefault()" class="add-form">
+  <input
+    type="text"
+    [(ngModel)]="title"
+    name="title"
+    placeholder="Yeni görev..."
+    required
+    autofocus
+    (keyup.enter)="add()"
+  />
+  <button type="submit" [disabled]="!title.trim()">Ekle</button>
+</form>

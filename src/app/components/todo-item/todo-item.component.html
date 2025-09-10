@@ -1,0 +1,22 @@
+<li class="todo-item">
+  <!-- Görünüm modu -->
+  <ng-container *ngIf="!editing; else editTpl">
+    <label class="label" (dblclick)="startEdit()">
+      <input type="checkbox" [checked]="todo.completed" (change)="toggle()" />
+      <span [class.completed]="todo.completed">{{ todo.title }}</span>
+    </label>
+    <button class="delete" (click)="remove()">Sil</button>
+  </ng-container>
+
+  <!-- Düzenleme modu -->
+  <ng-template #editTpl>
+    <input
+      #editInput
+      class="edit"
+      type="text"
+      [(ngModel)]="editTitle"
+      (keydown)="onKey($event)"
+      (blur)="saveEdit()"
+    />
+  </ng-template>
+</li>
